@@ -1,0 +1,78 @@
+<?xml version="1.0"?>
+<robot name="i5">
+  <!-- Kinematic chain mirrors robot_sim/manipulators/i5/i5.py. -->
+  <link name="base_link">
+    <visual>
+      <geometry><mesh filename="../../../manipulators/i5/meshes/ID0.STL"/></geometry>
+      <material name="base_red"><color rgba="1 0 0 1"/></material>
+    </visual>
+    <collision><geometry><mesh filename="../../../manipulators/i5/meshes/ID0.STL"/></geometry></collision>
+  </link>
+
+  <link name="shoulder_link">
+    <visual><geometry><mesh filename="../../../manipulators/i5/meshes/ID1.STL"/></geometry><material name="gray"><color rgba="0.5 0.5 0.5 1"/></material></visual>
+    <collision><geometry><mesh filename="../../../manipulators/i5/meshes/ID1.STL"/></geometry></collision>
+    <inertial><origin xyz="0 -0.02 0" rpy="0 0 0"/><mass value="1.95"/><inertia ixx="0.01" ixy="0" ixz="0" iyy="0.01" iyz="0" izz="0.01"/></inertial>
+  </link>
+  <link name="upperarm_link">
+    <visual><geometry><mesh filename="../../../manipulators/i5/meshes/ID2.STL"/></geometry><material name="white"><color rgba="1 1 1 1"/></material></visual>
+    <collision><geometry><mesh filename="../../../manipulators/i5/meshes/ID2.STL"/></geometry></collision>
+    <inertial><origin xyz="0.13 0 0.1157" rpy="0 0 0"/><mass value="3.42"/><inertia ixx="0.02" ixy="0" ixz="0" iyy="0.02" iyz="0" izz="0.02"/></inertial>
+  </link>
+  <link name="forearm_link">
+    <visual><geometry><mesh filename="../../../manipulators/i5/meshes/ID3.STL"/></geometry><material name="gray"><color rgba="0.5 0.5 0.5 1"/></material></visual>
+    <collision><geometry><mesh filename="../../../manipulators/i5/meshes/ID3.STL"/></geometry></collision>
+    <inertial><origin xyz="0.05 0 0.0238" rpy="0 0 0"/><mass value="1.437"/><inertia ixx="0.01" ixy="0" ixz="0" iyy="0.01" iyz="0" izz="0.01"/></inertial>
+  </link>
+  <link name="wrist1_link">
+    <visual><geometry><mesh filename="../../../manipulators/i5/meshes/ID4.STL"/></geometry><material name="base_red"><color rgba="1 0 0 1"/></material></visual>
+    <collision><geometry><mesh filename="../../../manipulators/i5/meshes/ID4.STL"/></geometry></collision>
+    <inertial><origin xyz="0 0 0.01" rpy="0 0 0"/><mass value="0.871"/><inertia ixx="0.005" ixy="0" ixz="0" iyy="0.005" iyz="0" izz="0.005"/></inertial>
+  </link>
+  <link name="wrist2_link">
+    <visual><geometry><mesh filename="../../../manipulators/i5/meshes/ID5.STL"/></geometry><material name="gray"><color rgba="0.5 0.5 0.5 1"/></material></visual>
+    <collision><geometry><mesh filename="../../../manipulators/i5/meshes/ID5.STL"/></geometry></collision>
+    <inertial><origin xyz="0 0 0.01" rpy="0 0 0"/><mass value="0.8"/><inertia ixx="0.005" ixy="0" ixz="0" iyy="0.005" iyz="0" izz="0.005"/></inertial>
+  </link>
+  <link name="wrist3_link">
+    <visual><geometry><mesh filename="../../../manipulators/i5/meshes/ID6.STL"/></geometry><material name="base_red"><color rgba="1 0 0 1"/></material></visual>
+    <collision><geometry><mesh filename="../../../manipulators/i5/meshes/ID6.STL"/></geometry></collision>
+    <inertial><origin xyz="0 0 -0.02" rpy="0 0 0"/><mass value="0.8"/><inertia ixx="0.005" ixy="0" ixz="0" iyy="0.005" iyz="0" izz="0.005"/></inertial>
+  </link>
+  <link name="tool0"/>
+
+  <joint name="joint1" type="revolute">
+    <parent link="base_link"/><child link="shoulder_link"/>
+    <origin xyz="0 0 0.043" rpy="0 0 -1.5707963267948966"/><axis xyz="0 0 1"/>
+    <limit lower="-3.141592653589793" upper="3.141592653589793" effort="100" velocity="2.5"/>
+  </joint>
+  <joint name="joint2" type="revolute">
+    <parent link="shoulder_link"/><child link="upperarm_link"/>
+    <origin xyz="0.062 0 0.0785" rpy="1.570796326794897 0 1.570796326794897"/><axis xyz="0 0 1"/>
+    <limit lower="-3.141592653589793" upper="3.141592653589793" effort="100" velocity="2.5"/>
+  </joint>
+  <joint name="joint3" type="revolute">
+    <parent link="upperarm_link"/><child link="forearm_link"/>
+    <origin xyz="0 0.408 0" rpy="0 3.141592653589793 0"/><axis xyz="0 0 1"/>
+    <limit lower="-3.141592653589793" upper="3.141592653589793" effort="100" velocity="2.5"/>
+  </joint>
+  <joint name="joint4" type="revolute">
+    <parent link="forearm_link"/><child link="wrist1_link"/>
+    <origin xyz="0 0.376 -0.0175" rpy="3.141592653589793 0 3.141592653589793"/><axis xyz="0 0 1"/>
+    <limit lower="-3.141592653589793" upper="3.141592653589793" effort="100" velocity="2.5"/>
+  </joint>
+  <joint name="joint5" type="revolute">
+    <parent link="wrist1_link"/><child link="wrist2_link"/>
+    <origin xyz="0 0.0605 0.042" rpy="-1.570796326794897 3.141592653589793 0"/><axis xyz="0 0 1"/>
+    <limit lower="-3.141592653589793" upper="3.141592653589793" effort="100" velocity="2.5"/>
+  </joint>
+  <joint name="joint6" type="revolute">
+    <parent link="wrist2_link"/><child link="wrist3_link"/>
+    <origin xyz="0 0.0605 0.042" rpy="-1.570796326794897 0 0"/><axis xyz="0 0 1"/>
+    <limit lower="-3.141592653589793" upper="3.141592653589793" effort="100" velocity="2.5"/>
+  </joint>
+  <joint name="tool0_fixed_joint" type="fixed">
+    <parent link="wrist3_link"/><child link="tool0"/>
+    <origin xyz="0 0 0.025" rpy="0 0 0"/>
+  </joint>
+</robot>
